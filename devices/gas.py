@@ -9,11 +9,12 @@ class DeviceGas(Device):
     domoticz_device_type = 251
     domoticz_subtype = 2
 
-    def __init__(self, plugin_devices, toon):
+    def __init__(self, plugin_devices, toon, *, cumulative=False):
         super().__init__(config.STR_UNIT_GAS,
                          config.STD_UNIT_GAS,
                          plugin_devices,
                          toon)
+        self._cumulative = cumulative
 
     def create(self):
         if not self.exists:
@@ -34,7 +35,8 @@ class DeviceGas(Device):
         str_value = ""
 
         try:
-            str_value = str(self.toon.gas.daily_usage)
+            gas = self.toon.gas
+            str_value = str(gas.meter_reading if self._cumulative else gas.daily_usage)
 
             if str_value != self.previous_value:
                 if config.debug:
