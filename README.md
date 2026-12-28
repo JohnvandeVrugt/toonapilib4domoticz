@@ -25,9 +25,23 @@ uses cumulative import and export counters in Wh and live power in W. Gas uses
 the cumulative meter reading in liters, not the daily usage. It does not send
 thermostat commands.
 
-Register `http://127.0.0.1:18081/oauth/callback` for a production Toon app and
-use its consumer key and secret. On the host, create a mode-0700 directory
-accessible to the plugin, then run:
+### Register a Toon app
+
+1. Sign in to the [Toon developer portal](https://developer.toon.eu/).
+2. From the menu under your name, select **My Apps → Add App**. Enter a name
+   (for example, `Domoticz`), choose **Domotics** if prompted for an app type,
+   and set the OAuth callback URL to exactly `http://127.0.0.1:18081/oauth/callback`.
+3. Save and open the app. Find its **Consumer Key** (client ID) and
+   **Consumer Secret** (client secret). Enter them only when the authorization
+   helper prompts for them; don't put them in the command line or commit them.
+
+See the official [app registration guide](https://developer.toon.eu/api-intro)
+and [OAuth authentication reference](https://developer.toon.eu/authentication).
+
+### Authorize Domoticz
+
+For production, use a production-entitled app. On the host, create a mode-0700
+directory accessible to the plugin, then run:
 
 ```sh
 python3 authorize_toon.py production /path/to/private/production.json
