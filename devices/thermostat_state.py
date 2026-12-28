@@ -1,4 +1,6 @@
 import Domoticz
+from toonapilib import InvalidThermostatState
+
 from devices.configuration import config
 from devices.device import Device
 from devices.device import DeviceCommandException
@@ -40,6 +42,8 @@ class DeviceThermostatState(Device):
                 Domoticz.Log("set scene " + str(level) + " - " + str_scene)
             self.plugin_devices[self.unit].Update(2, str(level))
 
+        except InvalidThermostatState as ex:
+            Domoticz.Error("Could not set " + self.name + ": " + str(ex))
         except DeviceCommandException as ex:
             Domoticz.Log("An error occurred setting " + self.name)
             Domoticz.Log("Exception: " + str(ex))
