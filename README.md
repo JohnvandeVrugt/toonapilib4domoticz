@@ -25,21 +25,26 @@ uses cumulative import and export counters in Wh and live power in W. Gas uses
 the cumulative meter reading in liters, not the daily usage. It does not send
 thermostat commands.
 
-Register `http://127.0.0.1:18081/oauth/callback` for a local application and use
-credentials entitled for the chosen environment. On the host, create a mode-0700
-directory accessible to the plugin, then run:
+Register `http://127.0.0.1:18081/oauth/callback` for a production Toon app and
+use its consumer key and secret. On the host, create a mode-0700 directory
+accessible to the plugin, then run:
 
 ```sh
-python3 authorize_toon.py acceptance /path/to/private/acceptance.json
+python3 authorize_toon.py production /path/to/private/production.json
 ```
 
-Use `production` instead of `acceptance` for a production app. Follow the
-browser link on the same machine and select the intended agreement if prompted.
+Follow the browser link on the same machine, sign in with your production
+account, and select the intended agreement if prompted.
 If the browser cannot reach the loopback listener after sign-in, retry with
 `--paste-callback` and paste the address-bar URL only into the hidden terminal
 prompt. The registered callback URI does not change.
-Set the plugin's **Authentication** to the matching gateway environment and its
-**Gateway token file** to the absolute path visible to Domoticz. It must be able
+Set the plugin's **Authentication** to **Toon gateway (production, read-only)**
+and its **Gateway token file** to the absolute path to `production.json` as
+seen by Domoticz. It must be able
 to write to the directory to persist refreshes. If Domoticz runs in a container,
 mount the private directory, not the individual file. Disable the hardware
 while reauthorizing. Never share the token file, which includes the app secret.
+
+For acceptance testing, use an acceptance-entitled app and acceptance account,
+run `python3 authorize_toon.py acceptance /path/to/private/acceptance.json`, and
+select **Toon gateway (acceptance, read-only)** with the `acceptance.json` file.
